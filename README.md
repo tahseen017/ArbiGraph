@@ -14,12 +14,7 @@
 ## Mathematical Foundation
 
 ### 1. Converting Multiplicative Exchange Rates into Additive Graph Weights
-Given directed conversion rate $R_{u \to v}$ and per-trade transaction fee $f \in [0, 1)$, the effective rate is $R^{\text{eff}}_{u \to v} = R_{u \to v}(1 - f)$. A closed currency loop $C = (v_1 \to v_2 \to \dots \to v_k \to v_1)$ yields risk-free profit if and only if:
-
-$$\prod_{(u,v) \in C} R^{\text{eff}}_{u \to v} > 1 \iff \sum_{(u,v) \in C} \ln\!\left(R^{\text{eff}}_{u \to v}\right) > 0 \iff \sum_{(u,v) \in C} \underbrace{\left(-\ln R^{\text{eff}}_{u \to v}\right)}_{w(u,v)} < 0$$
-
-* **Negative-weight cycle** $\sum w(u,v) < 0 \iff$ **Risk-free currency arbitrage**.
-* **Shortest path** $\min \sum w(u,v) \iff$ **Maximum multi-hop conversion output** $\exp(-d(u,v))$.
+<img width="882" height="2268" alt="image" src="https://github.com/user-attachments/assets/cd32b0c2-7d9f-4aae-8515-308fcbedb180" />
 
 ### 2. Why Johnson’s Algorithm Is Essential for Calm Currency Markets
 Even with zero arbitrage, every pair with $R^{\text{eff}}_{u \to v} > 1$ produces $w(u,v) < 0$, breaking Dijkstra’s greedy invariant. **Johnson’s Algorithm** resolves this in three phases:
