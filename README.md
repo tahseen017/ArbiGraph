@@ -15,50 +15,27 @@
 
 ### 1. Converting Multiplicative Exchange Rates into Additive Graph Weights
 Converting Exchange Rates into Graph Weights
-For each currency exchange:
+Effective Rate = Exchange Rate × (1 − Fee)
 
-\text{Effective Rate} = R 
-\times (1-f)
-where:
+Edge Weight:
 
-$R$ = exchange rate
-$f$ = transaction fee
-Convert each edge into a graph weight:
+w(u,v) = -log(Effective Rate)
 
-w(u,v) = -
-\ln(
-\text{Effective Rate})
-This lets us turn multiplication into addition.
+Why?
 
-Arbitrage Detection
-A currency cycle is profitable if:
+Multiplying exchange rates:
 
-\text{Effective Rate}_1 
-\times 
-\text{Effective Rate}_2 
-\times 
-\cdots 
-\times 
-\text{Effective Rate}_k > 1
-After applying $-\ln$:
+Rate1 × Rate2 × ... × Ratek
 
-w_1 + w_2 + 
-\cdots + w_k < 0
+becomes
+
+w1 + w2 + ... + wk
+
 Therefore:
 
-Negative cycle → Arbitrage exists
+Negative cycle → Arbitrage opportunity exists
 No negative cycle → No arbitrage
-Best Conversion Path
-The path with the smallest total weight
-
-\min 
-\sum w(u,v)
-gives the largest final currency amount.
-
-So:
-
 Shortest path → Best exchange route
-Negative cycle → Risk-free profit opportunity (arbitrage)
 
 ### 2. Why Johnson’s Algorithm Is Essential for Calm Currency Markets
 Even with zero arbitrage, every pair with $R^{\text{eff}}_{u \to v} > 1$ produces $w(u,v) < 0$, breaking Dijkstra’s greedy invariant. **Johnson’s Algorithm** resolves this in three phases:
@@ -102,39 +79,6 @@ flowchart LR
 
 ---
 
-## Quick Start (Zero Installation Needed)
-
-Requires only **Python 3.10+** (uses zero external packages).
-
-### 1. Launch the Interactive Web Quant Dashboard
-```bash
-python3 app.py --port 8000
-```
-Then open **`http://localhost:8000`** in your browser to explore:
-* Interactive animated SVG Currency Network Graph
-* Live Kraken Bid/Ask Orderbook & Global FX + `BDT` API feeds (plus offline-safe CSV snapshots)
-* Real-time Transaction Fee Slider & Custom What-If Quote Simulator
-* Johnson’s Potential Reweighting Inspector & Live $V = 15 \to 160$ Scaling Benchmark Chart
-
-### 2. Run the Terminal CLI
-```bash
-# Scan institutional FX desk snapshot for multi-hop arbitrage
-python3 cli.py --dataset fx_arbitrage_desk --capital 1000 --fee 0.0
-
-# Find optimal multi-hop conversion route for 100,000 BDT -> EUR using Johnson's Algorithm
-python3 cli.py --dataset bdt_remittance_corridor --capital 100000 --from-cur BDT --to-cur EUR
-
-# Scan LIVE Kraken crypto/fiat executable Bid/Ask orderbook
-python3 cli.py --dataset live_kraken --fee 0.0
-
-# Run empirical scaling benchmark (Johnson's vs Floyd-Warshall up to V=160 currencies)
-python3 cli.py --benchmark
-```
-
-### 3. Run Unit Tests
-```bash
-python3 -m unittest discover -s tests -v
-```
 
 ---
 
