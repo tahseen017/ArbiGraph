@@ -14,7 +14,51 @@
 ## Mathematical Foundation
 
 ### 1. Converting Multiplicative Exchange Rates into Additive Graph Weights
-<img width="882" height="2268" alt="image" src="https://github.com/user-attachments/assets/cd32b0c2-7d9f-4aae-8515-308fcbedb180" />
+Converting Exchange Rates into Graph Weights
+For each currency exchange:
+
+\text{Effective Rate} = R 
+\times (1-f)
+where:
+
+$R$ = exchange rate
+$f$ = transaction fee
+Convert each edge into a graph weight:
+
+w(u,v) = -
+\ln(
+\text{Effective Rate})
+This lets us turn multiplication into addition.
+
+Arbitrage Detection
+A currency cycle is profitable if:
+
+\text{Effective Rate}_1 
+\times 
+\text{Effective Rate}_2 
+\times 
+\cdots 
+\times 
+\text{Effective Rate}_k > 1
+After applying $-\ln$:
+
+w_1 + w_2 + 
+\cdots + w_k < 0
+Therefore:
+
+Negative cycle → Arbitrage exists
+No negative cycle → No arbitrage
+Best Conversion Path
+The path with the smallest total weight
+
+\min 
+\sum w(u,v)
+gives the largest final currency amount.
+
+So:
+
+Shortest path → Best exchange route
+Negative cycle → Risk-free profit opportunity (arbitrage)
 
 ### 2. Why Johnson’s Algorithm Is Essential for Calm Currency Markets
 Even with zero arbitrage, every pair with $R^{\text{eff}}_{u \to v} > 1$ produces $w(u,v) < 0$, breaking Dijkstra’s greedy invariant. **Johnson’s Algorithm** resolves this in three phases:
